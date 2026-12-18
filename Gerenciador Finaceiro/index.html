@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0F1623">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Meu Financeiro">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <title>Meu Controle Financeiro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">R$</span>
+            <h2>Meu Financeiro</h2>
+        </div>
+        <nav aria-label="Menu principal">
+            <a href="#" class="active" data-act="ir" data-view="dashboard">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Dashboard
+            </a>
+            <a href="#" data-act="ir" data-view="movs">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>Movimentações
+            </a>
+            <a href="#" data-act="ir" data-view="fixas">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Despesas Fixas
+            </a>
+            <a href="#" data-act="ir" data-view="relatorios">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Relatórios
+            </a>
+            <a href="#" data-act="ir" data-view="config">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Configurações
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <h1 id="titulo">Olá!</h1>
+                <p>Seja bem-vindo ao seu financeiro!</p>
+            </div>
+            <div class="actions">
+                <input type="month" id="mes" aria-label="Mês" style="width:auto">
+                <button class="btn ghost" type="button" data-act="nova-receita">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Receita
+                </button>
+                <button class="btn" type="button" data-act="nova-despesa">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Despesa
+                </button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <div class="view" id="v-dashboard">
+            <section class="summary">
+                <article class="balance-card">
+                    <h3>Saldo disponível</h3>
+                    <p class="amount" id="saldo">R$ 0,00</p>
+                    <span class="hint" id="hint-saldo">Receitas menos despesas</span>
+                </article>
+                <article class="card income">
+                    <div class="card-head">
+                        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>
+                        <h3>Receitas</h3>
+                    </div>
+                    <p class="amount" id="receitas">R$ 0,00</p>
+                </article>
+                <article class="card expense">
+                    <div class="card-head">
+                        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
+                        <h3>Despesas</h3>
+                    </div>
+                    <p class="amount" id="despesas">R$ 0,00</p>
+                </article>
+            </section>
+
+            <section class="grid-r">
+                <article class="card">
+                    <h3>Salário recebido</h3>
+                    <p class="amount" id="d-salario">R$ 0,00</p>
+                    <span class="sub" id="d-salario-info"></span>
+                    <button class="link-btn" data-act="ir" data-view="config">Alterar recebimento</button>
+                </article>
+                <article class="card">
+                    <h3>Despesas fixas</h3>
+                    <p class="amount" id="d-fixas">R$ 0,00</p>
+                    <span class="sub" id="d-fixas-info"></span>
+                </article>
+                <article class="card">
+                    <h3>Gastos variáveis</h3>
+                    <p class="amount" id="d-var">R$ 0,00</p>
+                    <span class="sub" id="d-var-info"></span>
+                </article>
+            </section>
+
+            <section class="transactions">
+                <div class="section-head">
+                    <h2>Recebimentos pendentes</h2>
+                    <button class="link-btn" data-act="ir" data-view="movs">Ver todos</button>
+                </div>
+                <ul class="transaction-list" id="lista-pend"></ul>
+            </section>
+
+            <section class="transactions">
+                <div class="section-head">
+                    <h2>Últimas movimentações</h2>
+                    <button class="link-btn" data-act="ir" data-view="movs">Ver todas</button>
+                </div>
+                <ul class="transaction-list" id="lista-dash"></ul>
+            </section>
+        </div>
+
+        <!-- MOVIMENTAÇÕES -->
+        <div class="view" id="v-movs" hidden>
+            <section class="transactions">
+                <div class="section-head">
+                    <h2>Movimentações do mês</h2>
+                    <select id="f-tipo" aria-label="Filtrar por tipo">
+                        <option value="">Todas</option>
+                        <option value="receita">Receitas</option>
+                        <option value="despesa">Despesas</option>
+                    </select>
+                </div>
+                <ul class="transaction-list" id="lista-movs"></ul>
+            </section>
+        </div>
+
+        <!-- DESPESAS FIXAS -->
+        <div class="view" id="v-fixas" hidden>
+            <section class="transactions">
+                <div class="section-head">
+                    <div>
+                        <h2>Despesas fixas</h2>
+                        <p class="sub" id="fixas-info"></p>
+                    </div>
+                    <button class="btn small" type="button" data-act="nova-fixa">Nova despesa fixa</button>
+                </div>
+                <ul class="transaction-list" id="lista-fixas"></ul>
+            </section>
+        </div>
+
+        <!-- RELATÓRIOS -->
+        <div class="view" id="v-relatorios" hidden>
+            <section class="grid-r" id="r-cards"></section>
+            <section class="transactions">
+                <div class="section-head">
+                    <div>
+                        <h2>Exportar relatório</h2>
+                        <p class="sub" id="exp-info"></p>
+                    </div>
+                    <div class="actions">
+                        <button class="btn ghost small" type="button" data-act="csv">Baixar CSV</button>
+                        <button class="btn small" type="button" data-act="pdf">Gerar PDF</button>
+                    </div>
+                </div>
+            </section>
+            <section class="transactions">
+                <h2>Gastos por categoria</h2>
+                <div id="r-cat"></div>
+            </section>
+            <section class="transactions">
+                <h2>Evolução mensal</h2>
+                <div id="r-evo"></div>
+            </section>
+            <section class="transactions">
+                <h2>Histórico de meses</h2>
+                <ul class="transaction-list" id="r-hist"></ul>
+            </section>
+        </div>
+
+        <!-- CONFIGURAÇÕES -->
+        <div class="view" id="v-config" hidden>
+            <section class="transactions">
+                <h2>Seus dados</h2>
+                <form id="f-config" style="margin-top:20px;max-width:420px">
+                    <label class="field">Nome
+                        <input name="nome" required maxlength="40">
+                    </label>
+                    <label class="field">Frequência de recebimento
+                        <select name="freq">
+                            <option value="mensal">Mensal</option>
+                            <option value="semanal">Semanal</option>
+                        </select>
+                    </label>
+                    <label class="field"><span id="lbl-valor">Valor recebido por mês (R$)</span>
+                        <input name="valor" type="number" step="0.01" min="0" placeholder="2500.00">
+                    </label>
+                    <label class="field" id="campo-diasem" hidden>Dia habitual do recebimento
+                        <select name="diasem">
+                            <option value="0">Domingo</option>
+                            <option value="1">Segunda-feira</option>
+                            <option value="2">Terça-feira</option>
+                            <option value="3">Quarta-feira</option>
+                            <option value="4">Quinta-feira</option>
+                            <option value="5">Sexta-feira</option>
+                            <option value="6">Sábado</option>
+                        </select>
+                    </label>
+                    <label class="field" id="campo-diames">Dia habitual do recebimento
+                        <input name="diames" type="number" min="1" max="31" placeholder="Ex.: 5">
+                    </label>
+                    <label class="field">Data de início da configuração
+                        <input name="inicio" type="date" required>
+                    </label>
+                    <label class="field" id="campo-esp" style="flex-direction:row;align-items:center;gap:10px" hidden>
+                        <input name="esp" type="checkbox"> Recebimento com valor diferente
+                    </label>
+                    <div id="bloco-esp" hidden>
+                        <label class="field">Valor especial (R$)
+                            <input name="espvalor" type="number" step="0.01" min="0" placeholder="180.00">
+                        </label>
+                        <div class="row">
+                            <label class="field">Domingo de referência
+                                <select name="espdom">
+                                    <option value="1">1º domingo do mês</option>
+                                    <option value="2">2º domingo do mês</option>
+                                    <option value="3">3º domingo do mês</option>
+                                    <option value="4">4º domingo do mês</option>
+                                    <option value="ultimo">Último domingo do mês</option>
+                                </select>
+                            </label>
+                            <label class="field">Segunda-feira
+                                <select name="espseg">
+                                    <option value="depois">Logo depois do domingo</option>
+                                    <option value="antes">Logo antes do domingo</option>
+                                </select>
+                            </label>
+                        </div>
+                        <p class="sub" style="margin-bottom:8px">Frequência da exceção: mensal. O valor especial substitui o valor habitual daquela semana; nunca é somado.</p>
+                        <p class="sub" id="cfg-prev" style="margin-bottom:16px"></p>
+                    </div>
+                    <p class="sub" id="lbl-salario" style="margin-bottom:16px"></p>
+                    <div class="dlg-actions" style="justify-content:flex-start;align-items:center">
+                        <button class="btn" type="submit">Salvar</button>
+                        <span class="sub" id="cfg-ok"></span>
+                    </div>
+                </form>
+            </section>
+            <section class="transactions">
+                <h2>Backup dos dados</h2>
+                <p class="sub" style="margin:6px 0 16px">Salve todos os meses em um arquivo ou restaure uma cópia anterior.</p>
+                <div class="actions">
+                    <button class="btn ghost small" type="button" data-act="backup">Baixar backup (JSON)</button>
+                    <button class="btn ghost small" type="button" data-act="restaurar">Restaurar backup</button>
+                </div>
+                <input type="file" id="arq-backup" accept=".json,application/json" hidden>
+            </section>
+            <section class="transactions">
+                <h2>Aplicativo</h2>
+                <p class="sub" style="margin:6px 0 16px">No Chrome do Android: menu ⋮ e "Instalar app". Os dados ficam só neste aparelho, sem sincronização entre dispositivos.</p>
+                <button class="btn small" type="button" id="btn-instalar" data-act="instalar" hidden>Instalar app</button>
+            </section>
+            <section class="transactions">
+                <h2>Apagar dados</h2>
+                <p class="sub" style="margin:6px 0 16px">Remove nome, salário, despesas fixas e movimentações deste navegador.</p>
+                <button class="btn ghost" type="button" data-act="reset">Apagar tudo</button>
+            </section>
+        </div>
+    </main>
+</div>
+
+<!-- Boas-vindas -->
+<dialog id="dlg-nome">
+    <form id="f-nome">
+        <h2>Olá! Qual é o seu nome?</h2>
+        <p class="sub" style="margin-bottom:18px">Ele fica salvo neste navegador.</p>
+        <label class="field">Nome
+            <input name="nome" required maxlength="40" autofocus>
+        </label>
+        <div class="dlg-actions"><button class="btn" type="submit">Continuar</button></div>
+    </form>
+</dialog>
+
+<!-- Movimentação -->
+<dialog id="dlg-mov">
+    <form id="f-mov">
+        <h2 id="t-mov">Nova movimentação</h2>
+        <div class="row" style="margin-top:18px">
+            <label class="field">Tipo
+                <select name="tipo"><option value="receita">Receita</option><option value="despesa">Despesa</option></select>
+            </label>
+            <label class="field">Categoria
+                <select name="cat"></select>
+            </label>
+        </div>
+        <label class="field">Descrição
+            <input name="desc" required maxlength="60">
+        </label>
+        <div class="row">
+            <label class="field">Valor (R$)
+                <input name="valor" type="number" step="0.01" min="0.01" required>
+            </label>
+            <label class="field">Data
+                <input name="data" type="date" required>
+            </label>
+        </div>
+        <div class="dlg-actions">
+            <button class="btn ghost" type="button" data-close>Cancelar</button>
+            <button class="btn" type="submit">Salvar</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- Despesa fixa -->
+<dialog id="dlg-fixa">
+    <form id="f-fixa">
+        <h2 id="t-fixa">Nova despesa fixa</h2>
+        <label class="field" style="margin-top:18px">Nome
+            <input name="nome" required maxlength="60" placeholder="Ex.: Aluguel">
+        </label>
+        <div class="row">
+            <label class="field">Valor (R$)
+                <input name="valor" type="number" step="0.01" min="0.01" required>
+            </label>
+            <label class="field">Dia do vencimento
+                <input name="dia" type="number" min="1" max="31" required>
+            </label>
+        </div>
+        <label class="field">Categoria
+            <select name="cat"></select>
+        </label>
+        <div class="dlg-actions">
+            <button class="btn ghost" type="button" data-close>Cancelar</button>
+            <button class="btn" type="submit">Salvar</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- Editar um recebimento individual -->
+<dialog id="dlg-rec">
+    <form id="f-rec">
+        <h2>Editar recebimento</h2>
+        <p class="sub" style="margin:6px 0 18px">Muda só este recebimento. O salário habitual não é alterado.</p>
+        <div class="row">
+            <label class="field">Valor (R$)
+                <input name="valor" type="number" step="0.01" min="0.01" required>
+            </label>
+            <label class="field">Data
+                <input name="data" type="date" required>
+            </label>
+        </div>
+        <div class="dlg-actions">
+            <button class="btn ghost" type="button" data-close>Cancelar</button>
+            <button class="btn" type="submit">Salvar</button>
+        </div>
+    </form>
+</dialog>
+
+<script src="script.js"></script>
+<script src="extras.js"></script>
+</body>
+</html>
